@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pepino AI — Manual de Marca</title>
+<style>
+  @font-face { font-family: "Funnel Sans"; font-weight: 300; src: url("fonts/FunnelSans-300.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Funnel Sans"; font-weight: 400; src: url("fonts/FunnelSans-400.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Funnel Sans"; font-weight: 500; src: url("fonts/FunnelSans-500.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Funnel Sans"; font-weight: 600; src: url("fonts/FunnelSans-600.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Funnel Sans"; font-weight: 700; src: url("fonts/FunnelSans-700.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Funnel Sans"; font-weight: 800; src: url("fonts/FunnelSans-800.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("fonts/JetBrainsMono-400.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url("fonts/JetBrainsMono-500.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("fonts/JetBrainsMono-700.ttf") format("truetype"); font-display: swap; }
+
+  :root {
+    --green: #A0FF79; --green-dim: #5FA855; --flesh: #16301A;
+    --black: #0B0E0C; --panel: #11150F; --elevated: #161B12;
+    --off: #F4F7F2; --fg2: #B6C4B2; --fg3: #7E8C7C;
+    --border: #243026; --border2: #324034;
+    --disp: "Funnel Sans", sans-serif; --mono: "JetBrains Mono", monospace;
+    --maxw: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--black); color: var(--off); font-family: var(--disp); -webkit-font-smoothing: antialiased; }
+
+  .page { max-width: var(--maxw); margin: 0 auto; padding: 110px 56px; border-bottom: 1px solid var(--border); }
+  .page:last-child { border-bottom: none; }
+
+  /* section label */
+  .lbl { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--green); }
+  .num { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--fg3); }
+  .sechead { display: flex; align-items: baseline; gap: 18px; margin-bottom: 14px; }
+  h2.title { font-weight: 700; font-size: 40px; letter-spacing: -.025em; line-height: 1.05; margin: 0 0 28px; }
+  .lede { font-size: 19px; line-height: 1.6; color: var(--fg2); max-width: 660px; font-weight: 300; }
+  p.body { font-size: 15px; line-height: 1.65; color: var(--fg2); max-width: 620px; font-weight: 300; }
+  .wordmark { font-weight: 700; letter-spacing: -.02em; display: inline-flex; align-items: baseline; gap: .14em; line-height: 1; color: var(--green); }
+  .wordmark .ai { font-family: var(--mono); font-weight: 700; font-size: .6em; color: var(--off); }
+
+  /* ---------- COVER ---------- */
+  .cover { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0; padding-top: 56px; padding-bottom: 56px; position: relative; overflow: hidden; }
+  .cover .glow { position: absolute; width: 760px; height: 760px; right: -200px; top: 50%; transform: translateY(-50%); background: radial-gradient(circle, rgba(160,255,121,.18), transparent 62%); pointer-events: none; }
+  .cover-mark { width: 132px; height: 132px; margin-bottom: 44px; }
+  .cover h1 { font-weight: 800; font-size: clamp(56px, 10vw, 104px); letter-spacing: -.04em; line-height: .92; margin: 0; }
+  .cover h1 .ai { font-family: var(--mono); font-weight: 700; font-size: .42em; color: var(--green); vertical-align: super; margin-left: .1em; }
+  .cover .sub { font-family: var(--mono); font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--fg3); margin-top: 30px; }
+  .cover .meta { position: absolute; bottom: 48px; left: 56px; right: 56px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg3); }
+
+  /* generic frame for showing the mark */
+  .frame { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; display: grid; place-items: center; position: relative; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .cap { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--fg3); margin-top: 14px; }
+  .cap b { color: var(--off); font-weight: 500; }
+
+  /* anatomy */
+  .anatomy { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .ann { display: flex; flex-direction: column; gap: 18px; }
+  .ann-item { display: flex; gap: 14px; align-items: flex-start; }
+  .ann-dot { font-family: var(--mono); font-weight: 700; font-size: 12px; color: var(--green); border: 1px solid var(--green-dim); border-radius: 50%; width: 26px; height: 26px; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
+  .ann-item h4 { margin: 0 0 3px; font-size: 15px; font-weight: 600; }
+  .ann-item p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--fg3); font-weight: 300; }
+
+  /* clear space / min size */
+  .protect { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .minsizes { display: flex; align-items: flex-end; gap: 40px; flex-wrap: wrap; }
+  .minsizes .ms { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+  /* don'ts */
+  .donts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .dont { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; align-items: center; gap: 16px; position: relative; overflow: hidden; aspect-ratio: 1 / .82; justify-content: center; }
+  .dont .x { position: absolute; top: 12px; right: 12px; width: 26px; height: 26px; border-radius: 50%; background: #FF6B5E; color: #2A0805; display: grid; place-items: center; font-weight: 700; font-size: 15px; font-family: var(--disp); }
+  .dont .dlbl { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--fg3); text-align: center; }
+
+  /* colors */
+  .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .sw { border-radius: 16px; border: 1px solid var(--border); padding: 18px; height: 150px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .sw .nm { font-family: var(--disp); font-weight: 600; font-size: 15px; }
+  .sw .hx { font-family: var(--mono); font-size: 12px; opacity: .8; margin-top: 2px; }
+  .sw .role { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; margin-top: 8px; }
+  .ratio { display: flex; height: 56px; border-radius: 12px; overflow: hidden; margin-top: 24px; border: 1px solid var(--border); }
+  .ratio span { display: grid; place-items: center; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; }
+
+  /* type */
+  .typecard { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 36px 40px; }
+  .typecard + .typecard { margin-top: 24px; }
+  .specimen { font-size: 92px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .glyphs { font-size: 22px; color: var(--fg2); margin-top: 18px; letter-spacing: .04em; word-spacing: .1em; }
+  .scale-row { display: flex; align-items: baseline; gap: 20px; padding: 12px 0; border-top: 1px solid var(--divider, #1c231d); }
+  .scale-row .s-meta { font-family: var(--mono); font-size: 11px; color: var(--fg3); width: 130px; flex-shrink: 0; }
+
+  /* voice */
+  .voice { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .vcard { border-radius: 16px; padding: 24px; border: 1px solid var(--border); }
+  .vcard.yes { background: rgba(160,255,121,.06); border-color: var(--green-dim); }
+  .vcard.no { background: rgba(255,107,94,.05); border-color: #5a3431; }
+  .vcard .vh { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 12px; }
+  .vcard.yes .vh { color: var(--green); }
+  .vcard.no .vh { color: #FF6B5E; }
+  .vcard ul { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .vcard li { font-size: 15px; line-height: 1.5; color: var(--fg2); font-weight: 300; }
+  .vcard li::before { content: ""; }
+
+  /* applications */
+  .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .app { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+  /* nav */
+  .topnav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; gap: 14px; padding: 16px 28px; background: rgba(11,14,12,.72); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .topnav .wm-sm { font-weight: 700; font-size: 17px; }
+  .topnav .links { margin-left: auto; display: flex; gap: 22px; }
+  .topnav a { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg3); text-decoration: none; transition: color .15s; }
+  .topnav a:hover { color: var(--green); }
+  @media (max-width: 760px) { .topnav .links { display: none; } .page { padding: 80px 28px; } .anatomy, .protect, .voice { grid-template-columns: 1fr; } .donts, .swatches, .apps { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <img src="assets/logo-mark-green.svg" width="26" height="26" alt="" />
+  <span class="wordmark wm-sm">Pepino<span class="ai">AI</span></span>
+  <span class="links">
+    <a href="#marca">Marca</a>
+    <a href="#simbolo">Símbolo</a>
+    <a href="#logo">Logotipo</a>
+    <a href="#usos">Usos</a>
+    <a href="#color">Color</a>
+    <a href="#tipo">Tipografía</a>
+    <a href="#tono">Tono</a>
+    <a href="#apps">Aplicaciones</a>
+  </span>
+</nav>
+
+<!-- ===================== COVER ===================== -->
+<header class="page cover" data-screen-label="Portada">
+  <div class="glow"></div>
+  <img class="cover-mark" src="assets/logo-mark-green.svg" alt="Pepino AI" />
+  <h1>Pepino<span class="ai">AI</span></h1>
+  <div class="sub">Manual de Marca</div>
+  <div class="meta">
+    <span>Agentes de IA</span>
+    <span>v1.0 · Junio 2026</span>
+  </div>
+</header>
+
+<!-- ===================== 01 · MARCA ===================== -->
+<section class="page" id="marca" data-screen-label="01 La marca">
+  <div class="sechead"><span class="lbl">La marca</span><span class="num">01</span></div>
+  <h2 class="title">Cool as a cucumber.</h2>
+  <p class="lede">Pepino AI construye agentes de inteligencia artificial que llegan frescos y listos para trabajar. La marca es deliberadamente simple y memorable: una rodaja de pepino, en verde eléctrico sobre negro.</p>
+  <p class="body" style="margin-top:28px">El pepino no es un chiste — es la actitud. Limpio, sereno, sin fricción. Mientras todo se acelera, el agente mantiene la calma. Y vos también. Esa serenidad técnica es el corazón de todo lo que diseñamos y escribimos.</p>
+  <div class="grid3" style="margin-top:40px">
+    <div>
+      <div class="lbl" style="color:var(--fg3)">Personalidad</div>
+      <p class="body" style="margin-top:10px">Fresco, directo, técnico sin ser frío. Humor seco y mínimo.</p>
+    </div>
+    <div>
+      <div class="lbl" style="color:var(--fg3)">Promesa</div>
+      <p class="body" style="margin-top:10px">Agentes listos en minutos. Conectás, definís la tarea, y se ocupan.</p>
+    </div>
+    <div>
+      <div class="lbl" style="color:var(--fg3)">En verde</div>
+      <p class="body" style="margin-top:10px">Nuestra forma de decir “todo OK”. El estado al que llevamos cada tarea.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 · SÍMBOLO ===================== -->
+<section class="page" id="simbolo" data-screen-label="02 El símbolo">
+  <div class="sechead"><span class="lbl">El símbolo</span><span class="num">02</span></div>
+  <h2 class="title">La rodaja.</h2>
+  <p class="lede" style="margin-bottom:48px">El corte de un pepino visto de frente: piel, pulpa y semillas en disposición radial. Geométrico, reconocible a cualquier tamaño y nativamente circular — perfecto para avatares.</p>
+  <div class="anatomy">
+    <div class="frame" style="aspect-ratio:1/1; padding:56px">
+      <img src="assets/logo-mark-green.svg" style="width:100%; max-width:300px" alt="Anatomía del símbolo" />
+    </div>
+    <div class="ann">
+      <div class="ann-item"><span class="ann-dot">A</span><div><h4>Piel exterior</h4><p>El disco verde sólido. La forma base, siempre un círculo perfecto.</p></div></div>
+      <div class="ann-item"><span class="ann-dot">B</span><div><h4>Doble piel</h4><p>El anillo separado por una línea negra. Es el rasgo que la hace inconfundiblemente una rodaja — no un punto cualquiera.</p></div></div>
+      <div class="ann-item"><span class="ann-dot">C</span><div><h4>Corona de semillas</h4><p>Once semillas en disposición radial. Número fijo: ni más, ni menos.</p></div></div>
+      <div class="ann-item"><span class="ann-dot">D</span><div><h4>Núcleo</h4><p>El punto central que ancla la composición y da equilibrio.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 · LOGOTIPO ===================== -->
+<section class="page" id="logo" data-screen-label="03 Logotipo">
+  <div class="sechead"><span class="lbl">Logotipo</span><span class="num">03</span></div>
+  <h2 class="title">Símbolo + nombre.</h2>
+  <p class="lede" style="margin-bottom:40px">El logotipo combina el símbolo con el wordmark: <b style="color:var(--off);font-weight:600">Pepino</b> en Funnel Sans 700 y <b style="color:var(--green);font-weight:600;font-family:var(--mono)">AI</b> en JetBrains Mono — el contraste entre la sans redonda y la mono técnica resume la marca.</p>
+  <div class="grid2">
+    <div>
+      <div class="frame" style="height:240px; gap:22px; flex-direction:row; display:flex">
+        <img src="assets/logo-mark-green.svg" width="92" height="92" alt="" />
+        <span class="wordmark" style="font-size:44px">Pepino<span class="ai">AI</span></span>
+      </div>
+      <div class="cap"><b>Horizontal</b> — uso preferente. Web, headers, firmas.</div>
+    </div>
+    <div>
+      <div class="frame" style="height:240px; flex-direction:column; display:flex; gap:18px">
+        <img src="assets/logo-mark-green.svg" width="84" height="84" alt="" />
+        <span class="wordmark" style="font-size:32px">Pepino<span class="ai">AI</span></span>
+      </div>
+      <div class="cap"><b>Apilado</b> — espacios cuadrados, redes, merch.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 · ÁREA Y TAMAÑO ===================== -->
+<section class="page" data-screen-label="04 Área y tamaño">
+  <div class="sechead"><span class="lbl">Construcción</span><span class="num">04</span></div>
+  <h2 class="title">Aire y tamaño mínimo.</h2>
+  <div class="protect">
+    <div>
+      <div class="frame" style="height:300px; padding:0; position:relative; overflow:hidden">
+        <div style="position:relative; display:grid; place-items:center; padding:54px; outline:1px dashed var(--border2); outline-offset:-54px">
+          <img src="assets/logo-mark-green.svg" width="120" height="120" alt="" />
+          <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); font-family:var(--mono); font-size:11px; color:var(--green)">½×</span>
+          <span style="position:absolute; top:14px; left:50%; transform:translateX(-50%); font-family:var(--mono); font-size:11px; color:var(--green)">½×</span>
+        </div>
+      </div>
+      <div class="cap"><b>Área de protección</b> — dejá libre, como mínimo, medio diámetro del símbolo (½×) a cada lado.</div>
+    </div>
+    <div>
+      <div class="frame" style="height:300px">
+        <div class="minsizes">
+          <div class="ms"><img src="assets/logo-mark-green.svg" width="64" height="64" alt="" /><span class="cap" style="margin:0">64 px</span></div>
+          <div class="ms"><img src="assets/logo-mark-green.svg" width="32" height="32" alt="" /><span class="cap" style="margin:0">32 px</span></div>
+          <div class="ms"><img src="assets/logo-mark-green.svg" width="24" height="24" alt="" /><span class="cap" style="margin:0; color:var(--green)">24 px · mín</span></div>
+        </div>
+      </div>
+      <div class="cap"><b>Tamaño mínimo</b> — no usar el símbolo por debajo de 24 px. Por debajo, las semillas se empastan.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 · VERSIONES + USOS ===================== -->
+<section class="page" id="usos" data-screen-label="05 Versiones y usos">
+  <div class="sechead"><span class="lbl">Versiones</span><span class="num">05</span></div>
+  <h2 class="title">Cómo se viste.</h2>
+  <div class="grid3" style="margin-bottom:24px">
+    <div>
+      <div class="frame" style="height:200px; background:var(--black)"><img src="assets/logo-mark-green.svg" width="96" height="96" alt="" /></div>
+      <div class="cap"><b>Principal</b> — verde sobre negro.</div>
+    </div>
+    <div>
+      <div class="frame" style="height:200px; background:var(--green); border-color:transparent"><img src="assets/logo-mark-on-green.svg" width="96" height="96" alt="" /></div>
+      <div class="cap"><b>Invertido</b> — negro sobre verde.</div>
+    </div>
+    <div>
+      <div class="frame" style="height:200px; background:#0a0a0a"><img src="assets/logo-mark-white.svg" width="96" height="96" alt="" /></div>
+      <div class="cap"><b>Monocromo</b> — blanco, sobre foto oscura.</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:20px; font-weight:600; letter-spacing:-.01em; margin:48px 0 22px">Usos incorrectos</h3>
+  <div class="donts">
+    <div class="dont"><span class="x">✕</span><img src="assets/logo-mark-green.svg" width="78" style="transform:scaleX(1.5)" alt="" /><span class="dlbl">No deformar ni estirar</span></div>
+    <div class="dont"><span class="x">✕</span><img src="assets/logo-mark-green.svg" width="78" style="transform:rotate(28deg)" alt="" /><span class="dlbl">No rotar</span></div>
+    <div class="dont"><span class="x">✕</span><img src="assets/logo-mark-green.svg" width="78" style="filter:hue-rotate(180deg) saturate(1.4)" alt="" /><span class="dlbl">No recolorear</span></div>
+    <div class="dont"><span class="x">✕</span><img src="assets/logo-mark-green.svg" width="78" style="filter:drop-shadow(0 6px 10px rgba(160,255,121,.8))" alt="" /><span class="dlbl">No agregar sombras ni glow</span></div>
+    <div class="dont" style="background:linear-gradient(135deg,#c9a, #9ac, #ac9)"><span class="x">✕</span><img src="assets/logo-mark-green.svg" width="78" alt="" /><span class="dlbl" style="color:#1a1a1a">No sobre fondos sucios</span></div>
+    <div class="dont"><span class="x">✕</span><img src="assets/logo-mark-green.svg" width="78" style="opacity:.35" alt="" /><span class="dlbl">No bajar la opacidad</span></div>
+  </div>
+</section>
+
+<!-- ===================== 06 · COLOR ===================== -->
+<section class="page" id="color" data-screen-label="06 Color">
+  <div class="sechead"><span class="lbl">Color</span><span class="num">06</span></div>
+  <h2 class="title">Negro, y un verde.</h2>
+  <p class="lede" style="margin-bottom:36px">La paleta es mínima por diseño. Un negro casi puro como lienzo, un verde eléctrico como protagonista absoluto — usado con moderación, como acento — y un off-white cálido para el texto.</p>
+  <div class="swatches">
+    <div class="sw" style="background:#A0FF79; border-color:transparent; color:#0B0E0C"><div class="nm">Verde Pepino</div><div class="hx">#A0FF79</div><div class="role">Acento · logo · CTA</div></div>
+    <div class="sw" style="background:#0B0E0C"><div class="nm">Negro Pepino</div><div class="hx">#0B0E0C</div><div class="role">Fondo · lienzo</div></div>
+    <div class="sw" style="background:#F4F7F2; border-color:transparent; color:#0B0E0C"><div class="nm">Off-white</div><div class="hx">#F4F7F2</div><div class="role">Texto sobre negro</div></div>
+  </div>
+  <div class="swatches" style="margin-top:18px; grid-template-columns:repeat(2,1fr)">
+    <div class="sw" style="background:#5FA855; border-color:transparent; color:#0B0E0C; height:96px"><div class="nm">Verde apagado</div><div class="hx">#5FA855</div></div>
+    <div class="sw" style="background:#16301A; height:96px"><div class="nm" style="color:#A0FF79">Verde profundo</div><div class="hx" style="color:#A0FF79">#16301A</div></div>
+  </div>
+  <p class="body" style="margin-top:32px"><b style="color:var(--off);font-weight:600">Regla de oro:</b> el verde es acento, no fondo. Una pantalla típica es ~80% negro, ~15% off-white de texto y ~5% verde.</p>
+  <div class="ratio">
+    <span style="background:#0B0E0C; flex:80; color:var(--fg3)">80% negro</span>
+    <span style="background:#F4F7F2; flex:15; color:#0B0E0C">15%</span>
+    <span style="background:#A0FF79; flex:5; color:#0B0E0C">5%</span>
+  </div>
+</section>
+
+<!-- ===================== 07 · TIPOGRAFÍA ===================== -->
+<section class="page" id="tipo" data-screen-label="07 Tipografía">
+  <div class="sechead"><span class="lbl">Tipografía</span><span class="num">07</span></div>
+  <h2 class="title">Dos voces.</h2>
+  <div class="typecard">
+    <div class="lbl" style="color:var(--fg3)">Display & UI</div>
+    <div class="specimen">Funnel Sans</div>
+    <div class="glyphs">AaBbCcDdEe · 0123456789 · ¿?¡!&@</div>
+    <p class="body" style="margin-top:20px">Geométrica, redonda, contemporánea. Para titulares (700–800, tracking −.02em) y toda la interfaz. Es la cara cálida y accesible de la marca.</p>
+  </div>
+  <div class="typecard">
+    <div class="lbl" style="color:var(--fg3)">Mono · labels & código</div>
+    <div class="specimen" style="font-family:var(--mono); font-weight:700; font-size:72px">JetBrains Mono</div>
+    <div class="glyphs" style="font-family:var(--mono)">AaBbCcDdEe · 0123456789 · {}[]&lt;/&gt;</div>
+    <p class="body" style="margin-top:20px">Para etiquetas en mayúscula (tracking .18em), metadatos, código y el “AI” del wordmark. Aporta el aire técnico y dev.</p>
+  </div>
+</section>
+
+<!-- ===================== 08 · TONO ===================== -->
+<section class="page" id="tono" data-screen-label="08 Tono e iconos">
+  <div class="sechead"><span class="lbl">Tono de voz</span><span class="num">08</span></div>
+  <h2 class="title">Cómo hablamos.</h2>
+  <p class="lede" style="margin-bottom:36px">Español rioplatense, en segunda persona. Frases cortas, un verbo por idea. Confianza sin solemnidad, humor seco. Hablamos <i>con</i> la persona, no <i>a</i> ella.</p>
+  <div class="voice">
+    <div class="vcard yes">
+      <div class="vh">✓ Sí</div>
+      <ul>
+        <li>“Armá un agente. Conectalo. Listo.”</li>
+        <li>“Fresco, rápido, sin fricción.”</li>
+        <li>“Tus agentes, en verde.”</li>
+        <li>Títulos en <i>sentence case</i>.</li>
+      </ul>
+    </div>
+    <div class="vcard no">
+      <div class="vh">✕ No</div>
+      <ul>
+        <li>“Revolucione su negocio con soluciones de IA de última generación.”</li>
+        <li>Jerga vacía: <i>sinergia, disruptivo, potenciar</i>.</li>
+        <li>Emojis decorativos en producto.</li>
+        <li>TÍTULOS GRITADOS o Title Case Agresivo.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="body" style="margin-top:32px"><b style="color:var(--off);font-weight:600">Iconografía:</b> line icons de trazo (2px, redondeado), verde cuando están activos. El 🥒 es el único emoji de marca — en redes, con moderación. Nunca en producto.</p>
+</section>
+
+<!-- ===================== 09 · APLICACIONES ===================== -->
+<section class="page" id="apps" data-screen-label="09 Aplicaciones">
+  <div class="sechead"><span class="lbl">Aplicaciones</span><span class="num">09</span></div>
+  <h2 class="title">En el mundo.</h2>
+  <div class="apps">
+    <div class="app">
+      <div style="width:120px; height:120px; border-radius:50%; overflow:hidden; background:var(--black); display:grid; place-items:center"><img src="assets/avatar-1000.svg" width="120" height="120" alt="" /></div>
+      <div class="cap" style="margin:0"><b>Avatar</b> — WhatsApp, redes (1000×1000, recorte circular)</div>
+    </div>
+    <div class="app">
+      <div style="display:flex; align-items:center; gap:14px">
+        <img src="assets/favicon.svg" width="48" height="48" alt="" />
+        <img src="assets/favicon.svg" width="32" height="32" alt="" />
+        <img src="assets/favicon.svg" width="16" height="16" alt="" />
+      </div>
+      <div class="cap" style="margin:0"><b>Favicon · app icon</b> — cuadrado redondeado</div>
+    </div>
+    <div class="app" style="background:var(--green)">
+      <span class="wordmark" style="font-size:30px; color:var(--black)">Pepino<span class="ai" style="color:var(--black)">AI</span></span>
+      <div class="cap" style="margin:0; color:rgba(11,14,12,.7)"><b style="color:var(--black)">Sobre verde</b> — merch, stickers</div>
+    </div>
+  </div>
+  <p class="body" style="margin-top:48px; color:var(--fg3)">Los assets (SVG y PNG) están en la carpeta <span style="font-family:var(--mono); color:var(--green)">assets/</span> del proyecto. Las tipografías Funnel Sans y JetBrains Mono, en <span style="font-family:var(--mono); color:var(--green)">fonts/</span>.</p>
+  <div style="margin-top:64px; display:flex; align-items:center; gap:14px; opacity:.7">
+    <img src="assets/logo-mark-green.svg" width="30" height="30" alt="" />
+    <span class="wordmark" style="font-size:18px">Pepino<span class="ai">AI</span></span>
+    <span style="font-family:var(--mono); font-size:11px; color:var(--fg3); margin-left:auto">Manté la calma. 🥒</span>
+  </div>
+</section>
+
+</body>
+</html>
